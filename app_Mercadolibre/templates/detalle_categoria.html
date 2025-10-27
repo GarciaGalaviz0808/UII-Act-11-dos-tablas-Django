@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ categoria.nombre }} | Categoría{% endblock %}
+
+{% block contenido %}
+<article class="product-detail">
+    <div class="product-banner">
+        {# Muestra el ícono subido, o el placeholder si no hay ícono #}
+        {% if categoria.icono %}
+            <img src="{{ categoria.icono.url }}" alt="Ícono de {{ categoria.nombre }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">🏷️</div>
+        {% endif %}
+        
+        <div class="product-info">
+            <h1>{{ categoria.nombre }}</h1>
+            <h3>Estado: **{{ categoria.get_estado_display }}**</h3>
+            <p>Fecha de Creación: {{ categoria.fecha_creacion|date:"d M, Y" }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_Mercadolibre:editar_categoria' categoria.id %}" class="btn btn-secondary">✏️ Editar Categoría</a>
+        <a href="{% url 'app_Mercadolibre:borrar_categoria' categoria.id %}" class="btn btn-danger">🗑️ Eliminar Categoría</a>
+    </div>
+
+    <section class="description-section">
+        <h2>Descripción</h2>
+        <p>{{ categoria.descripcion|default:"Sin descripción."|linebreaks }}</p>
+    </section>
+
+    <section class="songs-section">
+        <h2>Productos en esta Categoría ({{ productos.count }})</h2>
+        {% if productos %}
+            <ul class="song-list">
+                {% for producto in productos %}
+                    <li><a href="{% url 'app_Mercadolibre:detalle_producto' producto.id %}">{{ producto.nombre }} - ${{ producto.precio }}</a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No hay productos registrados en esta categoría.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

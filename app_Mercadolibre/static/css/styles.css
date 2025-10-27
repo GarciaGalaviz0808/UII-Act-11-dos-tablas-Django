@@ -1,0 +1,435 @@
+/* ---------------------------------- */
+/* Base y Estilos Globales */
+/* ---------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    /* Fondo con degradado mágico */
+    background: linear-gradient(135deg, #4b0082 0%, #6a5acd 100%); 
+    color: #333;
+    line-height: 1.6;
+}
+
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------------------------------- */
+/* Encabezado y Navegación */
+/* ---------------------------------- */
+.main-header {
+    background: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-bottom: 2px solid #8a2be2; /* Toque violeta */
+}
+
+.main-header h1 a {
+    color: #4b0082; /* Azul violeta oscuro */
+    text-decoration: none;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.main-nav a {
+    margin-left: 1.5rem;
+    color: #4b0082;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: #8a2be2; /* Azul violeta claro */
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+}
+
+/* ---------------------------------- */
+/* Listado de Productos/Categorías (product-grid) */
+/* ---------------------------------- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #ddd;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.product-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.product-img, .product-placeholder {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background-color: #e6e6fa; /* Lavanda suave */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    color: #4b0082; /* Azul violeta oscuro */
+}
+
+.product-card h3 {
+    padding: 1rem 1rem 0.5rem;
+    font-size: 1.4rem;
+    color: #4b0082;
+}
+
+.product-type, .stock-info, .product-price {
+    color: #555;
+    font-size: 0.95rem;
+    padding: 0 1rem 0.3rem;
+    font-weight: 500;
+}
+
+.product-price {
+    font-weight: 700;
+    color: #2f855a; /* Verde (para precios) */
+    font-size: 1.2rem;
+    padding-bottom: 1rem;
+}
+
+.no-products {
+    color: #555;
+    font-size: 1.2rem;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+/* ---------------------------------- */
+/* Detalle del Producto/Categoría */
+/* ---------------------------------- */
+.product-detail {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    padding: 2rem;
+    border: 1px solid #eee;
+}
+
+.product-banner {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-photo, .detail-placeholder {
+    width: 250px;
+    height: 250px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 5px solid #8a2be2; /* Borde violeta */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background-color: #e6e6fa; /* Lavanda suave */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    color: #4b0082;
+}
+
+.product-info h1 {
+    font-size: 3rem;
+    color: #4b0082;
+    margin-bottom: 0.5rem;
+}
+
+.product-info h3 {
+    font-size: 1.5rem;
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.product-info p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.product-info .price-tag {
+    font-size: 2.2rem;
+    color: #2f855a; /* Verde para precios */
+    font-weight: 700;
+    margin-top: 1rem;
+}
+
+.product-info .stock-info {
+    font-size: 1.2rem;
+    color: #777;
+    margin-top: 0.5rem;
+}
+
+
+.detail-actions {
+    margin-bottom: 2.5rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.description-section, .songs-section {
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.description-section h2, .songs-section h2 {
+    color: #4b0082;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #8a2be2; /* Violeta de acento */
+    padding-left: 10px;
+}
+
+.song-list { /* Reutilizado para listar productos en categoría */
+    list-style: none;
+    padding: 0;
+}
+
+.song-list li {
+    padding: 0.8rem 1rem;
+    background: #f7fafc;
+    border-left: 4px solid #4b0082; /* Violeta oscuro */
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.song-list li:hover {
+    background-color: #e6e6fa; /* Lavanda */
+}
+
+.song-list li a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+}
+
+/* ---------------------------------- */
+/* Formularios */
+/* ---------------------------------- */
+.form-styled {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+}
+
+.form-styled h2 {
+    color: #4b0082;
+    margin-bottom: 1.5rem;
+}
+
+.form-field {
+    margin-bottom: 1.5rem;
+}
+
+.form-field label {
+    display: block;
+    font-weight: 600;
+    color: #4b0082;
+    margin-bottom: 0.5rem;
+}
+
+.form-field input[type="text"],
+.form-field input[type="number"],
+.form-field input[type="date"],
+.form-field input[type="file"],
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    transition: border-color 0.3s;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color: #8a2be2;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.2);
+}
+
+.help-text, .error-message {
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+.help-text {
+    color: #718096;
+}
+
+.error-message {
+    color: #e53e3e;
+    font-weight: 500;
+}
+
+/* ---------------------------------- */
+/* Botones */
+/* ---------------------------------- */
+.btn {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background: #8a2be2; /* Azul violeta */
+    color: white;
+}
+
+.btn-primary:hover { background: #6a5acd; }
+
+.btn-secondary {
+    background: #718096;
+    color: white;
+}
+
+.btn-secondary:hover { background: #4a5568; }
+
+.btn-danger {
+    background: #e53e3e;
+    color: white;
+}
+
+.btn-danger:hover { background: #c53030; }
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* ---------------------------------- */
+/* Pie de Página */
+/* ---------------------------------- */
+.main-footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: #fff;
+    color: #777;
+    font-size: 0.9rem;
+    margin-top: auto;
+    border-top: 1px solid #eee;
+}
+
+/* ---------------------------------- */
+/* Media Queries (Responsive) */
+/* ---------------------------------- */
+@media (max-width: 900px) {
+    .product-detail {
+        padding: 1.5rem;
+    }
+    .product-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    .detail-photo, .detail-placeholder {
+        width: 180px;
+        height: 180px;
+    }
+    .product-info h1 {
+        font-size: 2.2rem;
+    }
+    .product-info .price-tag {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.8rem;
+    }
+    .detail-actions, .actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .main-nav a {
+        margin: 0 0.5rem;
+        display: inline-block;
+        font-size: 0.9rem;
+    }
+    .main-content {
+        padding: 1rem;
+    }
+}

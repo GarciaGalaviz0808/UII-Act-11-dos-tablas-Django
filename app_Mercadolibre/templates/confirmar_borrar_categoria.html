@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Categoría | Mercado Libre{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres eliminar la categoría "{{ categoria.nombre }}"?</h2>
+<p>
+    ¡Cuidado! Esta acción **eliminará permanentemente** esta categoría y **todos** los productos asociados a ella ({{ categoria.productos.count }} productos) debido a la relación de base de datos.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Eliminar Categoría</button>
+        <a href="{% url 'app_Mercadolibre:detalle_categoria' categoria.id %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

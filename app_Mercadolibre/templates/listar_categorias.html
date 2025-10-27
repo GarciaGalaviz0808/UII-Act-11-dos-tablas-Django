@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block titulo %}Categorías | Mercado Libre{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Explorar Categorías</h2>
+    <a href="{% url 'app_Mercadolibre:crear_categoria' %}" class="btn btn-primary">+ Crear Nueva Categoría</a>
+</div>
+
+<ul class="product-grid">
+    {% for categoria in categorias %}
+    <li class="product-card">
+        <a href="{% url 'app_Mercadolibre:detalle_categoria' categoria.id %}">
+            {# Muestra el ícono subido, o el placeholder si no hay ícono #}
+            {% if categoria.icono %}
+                <img src="{{ categoria.icono.url }}" alt="Ícono de {{ categoria.nombre }}" class="product-img">
+            {% else %}
+                <div class="product-placeholder">🏷️</div>
+            {% endif %}
+
+            <h3>{{ categoria.nombre }}</h3>
+            <p class="product-type">Estado: {{ categoria.get_estado_display }}</p>
+            <p class="stock-info">Productos: {{ categoria.productos.count }}</p>
+            <p class="product-price">Creada: {{ categoria.fecha_creacion|date:"d M, Y" }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-products">No hay categorías registradas.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

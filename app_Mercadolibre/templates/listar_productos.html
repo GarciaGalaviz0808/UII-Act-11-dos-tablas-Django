@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block titulo %}Todos los Productos | Mercado Libre{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Nuestros Productos</h2>
+    <a href="{% url 'app_Mercadolibre:crear_producto' %}" class="btn btn-primary">+ Publicar Nuevo Producto</a>
+</div>
+
+<ul class="product-grid">
+    {% for producto in productos %}
+    <li class="product-card">
+        <a href="{% url 'app_Mercadolibre:detalle_producto' producto.id %}">
+            {# Muestra la imagen subida, o el placeholder si no hay imagen #}
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="product-img">
+            {% else %}
+                <div class="product-placeholder">📦</div>
+            {% endif %}
+
+            <h3>{{ producto.nombre }}</h3>
+            <p class="product-type">Categoría: {{ producto.categoria.nombre }}</p>
+            <p class="product-price">${{ producto.precio }}</p>
+            <p class="stock-info">Stock: {{ producto.stock }}</p>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-products">No hay productos publicados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

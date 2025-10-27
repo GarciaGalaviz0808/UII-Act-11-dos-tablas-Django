@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ titulo }} | Mercado Libre{% endblock %}
+
+{% block contenido %}
+<h2>{{ titulo }}</h2>
+
+<form method="post" enctype="multipart/form-data" class="form-styled">
+    {% csrf_token %}
+    
+    {% for field in form %}
+    <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}:</label>
+        {{ field }}
+        {% if field.help_text %}
+            <small class="help-text">{{ field.help_text }}</small>
+        {% endif %}
+        {% for error in field.errors %}
+            <p class="error-message">{{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Guardar Publicación</button>
+        <a href="{% url 'app_Mercadolibre:listar_productos' %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

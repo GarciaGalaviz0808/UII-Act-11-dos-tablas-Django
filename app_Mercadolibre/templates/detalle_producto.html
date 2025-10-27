@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ producto.nombre }} | Mercado Libre{% endblock %}
+
+{% block contenido %}
+<article class="product-detail">
+    <div class="product-banner">
+        {# Muestra la imagen subida, o el placeholder si no hay imagen #}
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">🛒</div>
+        {% endif %}
+        
+        <div class="product-info">
+            <h1>{{ producto.nombre }}</h1>
+            <h3>Categoría: <a href="{% url 'app_Mercadolibre:detalle_categoria' producto.categoria.id %}">{{ producto.categoria.nombre }}</a></h3>
+            <p class="price-tag">Precio: **${{ producto.precio }}**</p>
+            <p class="stock-info">Stock disponible: {{ producto.stock }} unidades</p>
+            <p>Vendedor ID: {{ producto.vendedor_id }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_Mercadolibre:editar_producto' producto.id %}" class="btn btn-secondary">✏️ Editar Publicación</a>
+        <a href="{% url 'app_Mercadolibre:borrar_producto' producto.id %}" class="btn btn-danger">🗑️ Eliminar Producto</a>
+    </div>
+
+    <section class="description-section">
+        <h2>Descripción del Producto</h2>
+        <p>{{ producto.descripcion|default:"Sin descripción."|linebreaks }}</p>
+    </section>
+</article>
+{% endblock %}
